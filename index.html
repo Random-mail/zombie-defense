@@ -1,0 +1,856 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<title>Zombie Defense</title>
+<meta name="description" content="Zombie Defense – Tower Defense mit Zombie-Shooter: Türme bauen, Held steuern, Wellen überleben.">
+<meta name="theme-color" content="#1e2b1a">
+<link rel="apple-touch-icon" href="data:image/png;base64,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">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Zombie Defense">
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none}
+html,body{margin:0;padding:0;height:100%;overflow:hidden;background:#141d12;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;color:#fff;touch-action:none}
+#wrap{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;background:#141d12}
+canvas{display:block;background:#3d5a2e}
+.hud{position:fixed;left:0;right:0;top:0;padding:calc(7px + env(safe-area-inset-top)) 10px 0;display:flex;align-items:flex-start;gap:8px;pointer-events:none;z-index:5}
+.pill{background:rgba(0,0,0,.55);border:2px solid rgba(255,255,255,.75);border-radius:12px;padding:6px 11px;font-weight:800;font-size:clamp(13px,2.2vw,18px);white-space:nowrap;text-shadow:0 1px 2px #000}
+#midHud{flex:1;text-align:center;font-weight:800;text-shadow:0 2px 3px rgba(0,0,0,.7);font-size:clamp(15px,2.7vw,23px)}
+#midHud small{display:block;font-size:clamp(11px,1.9vw,14px);font-weight:600}
+.hudBtns{display:flex;gap:7px;pointer-events:auto}
+.iconBtn{width:44px;height:44px;border-radius:12px;border:2px solid rgba(255,255,255,.8);background:rgba(0,0,0,.55);color:#fff;font-size:19px;font-weight:800;cursor:pointer}
+#waveBtn{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(12px + env(safe-area-inset-bottom));z-index:6;background:linear-gradient(#8fd14f,#4e8f24);color:#fff;border:3px solid #eaffd0;border-radius:16px;padding:13px 26px;font-size:19px;font-weight:900;cursor:pointer;box-shadow:0 4px 14px rgba(0,0,0,.5)}
+#waveBtn:active{transform:translateX(-50%) scale(.96)}
+#joy{position:fixed;left:calc(16px + env(safe-area-inset-left));bottom:calc(16px + env(safe-area-inset-bottom));width:124px;height:124px;border-radius:50%;background:rgba(255,255,255,.13);border:2px solid rgba(255,255,255,.55);z-index:6;touch-action:none}
+#joyKnob{position:absolute;left:50%;top:50%;width:54px;height:54px;border-radius:50%;background:rgba(255,255,255,.75);border:2px solid rgba(0,0,0,.35);transform:translate(-50%,-50%)}
+#fireBtn{position:fixed;right:calc(18px + env(safe-area-inset-right));bottom:calc(18px + env(safe-area-inset-bottom));width:96px;height:96px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#ff9a7a,#d63a2a 70%);border:3px solid #ffd9cf;color:#fff;font-size:34px;z-index:6;cursor:pointer;box-shadow:0 4px 14px rgba(0,0,0,.5)}
+#fireBtn:active{transform:scale(.94)}
+#sideBtns{position:fixed;right:calc(14px + env(safe-area-inset-right));bottom:calc(128px + env(safe-area-inset-bottom));display:flex;flex-direction:column;gap:8px;z-index:6}
+.sideBtn{min-width:86px;padding:9px 8px;border-radius:13px;border:2px solid rgba(255,255,255,.8);background:rgba(0,0,0,.58);color:#fff;font-size:13px;font-weight:800;cursor:pointer;line-height:1.25}
+.sideBtn b{display:block;font-size:19px}
+.sideBtn:disabled{opacity:.45}
+#ammo{position:fixed;right:calc(16px + env(safe-area-inset-right));bottom:calc(240px + env(safe-area-inset-bottom));z-index:5;text-align:right;font-weight:800;text-shadow:0 2px 3px #000;font-size:15px;pointer-events:none}
+#heroBar{position:fixed;left:calc(18px + env(safe-area-inset-left));bottom:calc(150px + env(safe-area-inset-bottom));width:124px;height:15px;background:rgba(0,0,0,.55);border:2px solid rgba(255,255,255,.8);border-radius:8px;overflow:hidden;z-index:5}
+#heroFill{display:block;height:100%;background:linear-gradient(#ff8a76,#d63a2a);width:100%}
+#buildMenu{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(10px + env(safe-area-inset-bottom));z-index:8;display:none;gap:7px;background:rgba(12,18,10,.88);border:2px solid rgba(255,255,255,.7);border-radius:16px;padding:9px;max-width:97vw;flex-wrap:wrap;justify-content:center}
+#buildMenu.on{display:flex}
+.buildBtn{min-width:86px;padding:8px 6px;border-radius:12px;border:2px solid rgba(255,255,255,.65);background:#2c4423;color:#fff;font-size:12px;font-weight:700;cursor:pointer;line-height:1.3}
+.buildBtn b{display:block;font-size:21px}
+.buildBtn:disabled{opacity:.45}
+.buildBtn .cost{color:#ffd94d}
+.overlay{position:fixed;inset:0;display:none;align-items:center;justify-content:center;background:rgba(8,14,7,.62);z-index:10;padding:14px}
+.overlay.on{display:flex}
+.panel{background:linear-gradient(#fdf6e3,#efdcb4);color:#33260f;border-radius:20px;border:3px solid #5d7a35;padding:20px 22px;max-width:560px;width:100%;max-height:92vh;overflow:auto;text-align:center;box-shadow:0 10px 34px rgba(0,0,0,.55)}
+.panel h1{margin:2px 0 6px;font-size:clamp(30px,6vw,46px);letter-spacing:.5px}
+.panel h2{margin:4px 0 10px;font-size:26px}
+.panel p{margin:8px 0;line-height:1.45;font-size:15px}
+.bigBtn{display:block;width:100%;margin:10px 0;padding:15px;border-radius:15px;border:3px solid #3c5a1e;background:linear-gradient(#8fd14f,#4e8f24);color:#fff;font-size:20px;font-weight:900;cursor:pointer}
+.bigBtn.alt{background:linear-gradient(#f7c948,#d9930d);border-color:#8a5a00}
+.shopRow{display:flex;align-items:center;gap:10px;text-align:left;background:rgba(255,255,255,.55);border:2px solid #c9ae72;border-radius:13px;padding:9px 11px;margin:8px 0}
+.shopRow .grow{flex:1}
+.shopRow b{font-size:16px}
+.shopRow small{display:block;color:#6b5322;line-height:1.35}
+.buyBtn{padding:10px 13px;border-radius:11px;border:2px solid #3c5a1e;background:#5da332;color:#fff;font-weight:900;cursor:pointer;white-space:nowrap}
+.buyBtn:disabled{opacity:.45}
+#rotateHint{position:fixed;inset:0;display:none;align-items:center;justify-content:center;background:rgba(8,14,7,.9);z-index:20;text-align:center;padding:24px;font-size:21px;font-weight:800;line-height:1.5}
+@media (orientation:portrait) and (max-width:700px){#rotateHint{display:flex}}
+</style>
+</head>
+<body>
+<div id="wrap"><canvas id="game"></canvas></div>
+
+<div class="hud">
+  <div class="pill" id="coinPill">🪙 0</div>
+  <div class="pill" id="basePill">🏠 20</div>
+  <div id="midHud"><span id="waveTxt">Zombie Defense</span><small id="subTxt"></small></div>
+  <div class="hudBtns">
+    <button class="iconBtn" id="speedBtn" title="Geschwindigkeit">×1</button>
+    <button class="iconBtn" id="shopBtn" title="Shop">🛒</button>
+    <button class="iconBtn" id="soundBtn" title="Ton">🔊</button>
+    <button class="iconBtn" id="pauseBtn" title="Pause">⏸</button>
+  </div>
+</div>
+
+<div id="heroBar"><i id="heroFill"></i></div>
+<div id="ammo"></div>
+<div id="joy"><div id="joyKnob"></div></div>
+<div id="sideBtns">
+  <button class="sideBtn" id="weaponBtn"><b>🔫</b><span id="weaponTxt">Pistole</span></button>
+  <button class="sideBtn" id="specialBtn"><b>💥</b><span id="specialTxt">Luftschlag</span></button>
+</div>
+<button id="fireBtn">🎯</button>
+<button id="waveBtn">▶ Welle 1 starten</button>
+<div id="buildMenu"></div>
+
+<div class="overlay on" id="menuOv"><div class="panel">
+  <h1>🧟 Zombie Defense</h1>
+  <p>Die Zombies kommen über den Weg zu deiner Werkstatt! Baue <b>Türme</b> auf den Steinplätzen und kämpfe selbst als <b>Held</b> mit.</p>
+  <p id="highTxt"></p>
+  <button class="bigBtn" id="playBtn">▶ Spielen</button>
+  <button class="bigBtn alt" id="helpBtn">📖 Anleitung</button>
+</div></div>
+
+<div class="overlay" id="helpOv"><div class="panel">
+  <h2>📖 Anleitung</h2>
+  <p><b>Türme:</b> Steinplatz antippen → Turm wählen. Turm antippen → upgraden oder verkaufen.</p>
+  <p><b>Held:</b> Links mit dem Joystick laufen, rechts mit 🎯 schießen (zielt automatisch auf den nächsten Zombie). Waffe wechseln mit dem Waffen-Knopf.</p>
+  <p><b>Luftschlag:</b> 💥 trifft die größte Zombie-Gruppe, braucht danach Zeit zum Aufladen.</p>
+  <p><b>Zombies:</b> Schnelle sind flink, Gepanzerte halten viel aus, Explodierende platzen, alle 5 Wellen kommt ein Riesen-Boss.</p>
+  <p>Kein Zombie darf die Werkstatt 🏠 erreichen. Zwischen den Wellen im Shop 🛒 Waffen kaufen und Basis reparieren.</p>
+  <button class="bigBtn" id="helpClose">Verstanden</button>
+</div></div>
+
+<div class="overlay" id="shopOv"><div class="panel">
+  <h2>🛒 Shop</h2>
+  <p id="shopCoins"></p>
+  <div id="shopList"></div>
+  <button class="bigBtn" id="shopClose">Schließen</button>
+</div></div>
+
+<div class="overlay" id="pauseOv"><div class="panel">
+  <h2>⏸ Pause</h2>
+  <button class="bigBtn" id="resumeBtn">▶ Weiter</button>
+  <button class="bigBtn alt" id="restartBtn">↻ Neu starten</button>
+</div></div>
+
+<div class="overlay" id="overOv"><div class="panel">
+  <h2>🧟 Die Werkstatt ist gefallen!</h2>
+  <p id="overTxt"></p>
+  <button class="bigBtn" id="againBtn">↻ Nochmal</button>
+</div></div>
+
+<div id="rotateHint">📱 Bitte Handy quer halten –<br>dann hast du die ganze Karte im Blick.</div>
+
+<script>
+'use strict';
+/* ===== Zombie Defense v1.0 – Tower Defense + Zombie-Shooter, alles lokal ===== */
+var W=1280,H=720;
+var canvas=document.getElementById('game');
+var ctx=canvas.getContext('2d');
+var view={scale:1,ox:0,oy:0};
+function resize(){
+  var dpr=Math.min(window.devicePixelRatio||1,2);
+  var iw=window.innerWidth,ih=window.innerHeight;
+  view.scale=Math.min(iw/W,ih/H);
+  canvas.width=Math.round(W*view.scale*dpr);canvas.height=Math.round(H*view.scale*dpr);
+  canvas.style.width=Math.round(W*view.scale)+'px';canvas.style.height=Math.round(H*view.scale)+'px';
+  ctx.setTransform(view.scale*dpr,0,0,view.scale*dpr,0,0);
+}
+window.addEventListener('resize',resize);resize();
+
+/* Weg der Zombies (von links zur Werkstatt rechts unten) */
+var PATH=[[-50,150],[300,150],[300,400],[700,400],[700,180],[1000,180],[1000,520],[1195,520]];
+var pathSegs=[],pathLen=0;
+for(var pi=0;pi<PATH.length-1;pi++){
+  var dx=PATH[pi+1][0]-PATH[pi][0],dy=PATH[pi+1][1]-PATH[pi][1];
+  var len=Math.hypot(dx,dy);
+  pathSegs.push({x1:PATH[pi][0],y1:PATH[pi][1],x2:PATH[pi+1][0],y2:PATH[pi+1][1],len:len,start:pathLen});
+  pathLen+=len;
+}
+function pathPos(d){
+  d=Math.max(0,Math.min(pathLen,d));
+  for(var i=0;i<pathSegs.length;i++){var s=pathSegs[i];
+    if(d<=s.start+s.len||i===pathSegs.length-1){
+      var t=s.len?(d-s.start)/s.len:0;
+      return{x:s.x1+(s.x2-s.x1)*t,y:s.y1+(s.y2-s.y1)*t,ang:Math.atan2(s.y2-s.y1,s.x2-s.x1)};
+    }}
+  return{x:1195,y:520,ang:0};
+}
+var PADS=[[150,255],[420,275],[420,510],[585,290],[585,520],[820,295],[820,80],[900,420],[1115,300],[1115,630],[150,60],[560,95]];
+var BASE={x:1218,y:520};
+
+var TOWERS={
+  mg:{name:'MG-Turm',icon:'🔫',cost:70,range:155,dmg:7,rate:6,proj:620,color:'#4a6fa5',desc:'Schnell, solide'},
+  cannon:{name:'Kanone',icon:'💣',cost:120,range:170,dmg:40,rate:0.55,proj:430,splash:78,color:'#8a5a2b',desc:'Flächenschaden'},
+  frost:{name:'Frostturm',icon:'❄️',cost:80,range:145,dmg:4,rate:2,proj:520,slow:0.45,slowDur:1.7,color:'#5db8d6',desc:'Verlangsamt Zombies'},
+  tesla:{name:'Teslaturm',icon:'⚡',cost:145,range:160,dmg:22,rate:1,chain:3,color:'#8e5fc0',desc:'Kettenblitz auf 3 Ziele'},
+  sniper:{name:'Scharfschütze',icon:'🎯',cost:130,range:305,dmg:95,rate:0.45,proj:1100,color:'#3f7a4e',desc:'Riesige Reichweite, viel Schaden'}
+};
+var WEAPONS={
+  pistol:{name:'Pistole',icon:'🔫',cost:0,dmg:15,rate:3,mag:12,reload:1,range:270,proj:760,pellets:1,spread:0.03},
+  shotgun:{name:'Schrotflinte',icon:'💥',cost:150,dmg:10,rate:0.95,mag:6,reload:1.6,range:230,proj:680,pellets:6,spread:0.24},
+  mgun:{name:'Maschinengewehr',icon:'🔥',cost:300,dmg:10,rate:9,mag:40,reload:1.8,range:290,proj:820,pellets:1,spread:0.09},
+  rocket:{name:'Raketenwerfer',icon:'🚀',cost:550,dmg:75,rate:0.7,mag:4,reload:2.2,range:330,proj:520,pellets:1,spread:0.01,splash:90}
+};
+var ZTYPES={
+  normal:{hp:58,speed:44,reward:8,dmg:1,r:17,color:'#6a9a4f',skin:'#9dbb7a'},
+  fast:{hp:40,speed:82,reward:10,dmg:1,r:15,color:'#b8a13a',skin:'#d6c46a'},
+  tank:{hp:300,speed:29,reward:24,dmg:3,r:23,color:'#5a6b7a',skin:'#8fa3b3'},
+  boom:{hp:74,speed:58,reward:15,dmg:2,r:18,color:'#c05a2e',skin:'#e08a4e'},
+  boss:{hp:2100,speed:25,reward:280,dmg:10,r:42,color:'#7a3a8a',skin:'#a86ab8'}
+};
+
+var save={highWave:0,highScore:0,sound:true};
+try{var raw=localStorage.getItem('zombie-defense-v1');if(raw){var p=JSON.parse(raw);save.highWave=p.highWave||0;save.highScore=p.highScore||0;save.sound=p.sound!==false;}}catch(e){}
+function persist(){try{localStorage.setItem('zombie-defense-v1',JSON.stringify(save));}catch(e){}}
+
+var state='menu',paused=false,speedMul=1,time=0,shake=0;
+var coins=0,baseHp=20,baseMax=20,wave=0,score=0,kills=0;
+var zombies=[],towers=[],projectiles=[],particles=[],floaters=[],beams=[];
+var spawnQueue=[],spawnTimer=0,waveActive=false;
+var hero=null,selPad=-1,selTower=null;
+var joyVec={x:0,y:0},firing=false,keys={};
+
+function newHero(){return{x:1080,y:400,r:16,hp:100,maxHp:100,ang:-Math.PI/2,weapon:'pistol',owned:{pistol:true},lvl:{pistol:1,shotgun:1,mgun:1,rocket:1},ammo:WEAPONS.pistol.mag,reloadT:0,cool:0,specialCd:0,dead:0,walk:0};}
+function startGame(){
+  coins=280;baseHp=20;baseMax=20;wave=0;score=0;kills=0;
+  zombies=[];towers=[];projectiles=[];particles=[];floaters=[];beams=[];
+  spawnQueue=[];waveActive=false;hero=newHero();selPad=-1;selTower=null;paused=false;speedMul=1;
+  state='build';hideOverlays();updateHUD();showWaveBtn();
+}
+function hideOverlays(){
+  ['menuOv','helpOv','shopOv','pauseOv','overOv'].forEach(function(id){document.getElementById(id).classList.remove('on');});
+  document.getElementById('buildMenu').classList.remove('on');
+}
+function waveComp(w){
+  var q=[],n=8+w*2,i;
+  for(i=0;i<n;i++){
+    var r=Math.random();
+    if(w>=4&&r<0.10)q.push('tank');
+    else if(w>=3&&r<0.24)q.push('boom');
+    else if(w>=2&&r<0.48)q.push('fast');
+    else q.push('normal');
+  }
+  if(w%5===0){q.push('boss');for(i=0;i<Math.floor(w/5)*2;i++)q.push('fast');}
+  return q;
+}
+function wavePreview(w){
+  if(w%5===0)return '⚠ Boss-Welle! Riesen-Zombie kommt.';
+  var parts=['Zombies: '+(8+w*2)];
+  if(w>=2)parts.push('schnelle dabei');
+  if(w>=3)parts.push('Explodierende dabei');
+  if(w>=4)parts.push('Gepanzerte dabei');
+  return parts.join(' · ');
+}
+function startWave(){
+  if(state!=='build')return;
+  wave++;spawnQueue=waveComp(wave);spawnTimer=0.4;waveActive=true;state='wave';
+  document.getElementById('waveBtn').style.display='none';
+  closeBuildMenu();beep(440,0.12,'square',0.05);updateHUD();
+}
+function showWaveBtn(){
+  var b=document.getElementById('waveBtn');
+  b.style.display=(state==='build')?'block':'none';
+  b.textContent='▶ Welle '+(wave+1)+' starten';
+}
+function spawnZombie(type){
+  var t=ZTYPES[type];
+  var scale=1+(wave-1)*0.20;
+  var z={type:type,d:0,x:PATH[0][0],y:PATH[0][1],ang:0,
+    hp:t.hp*scale,maxHp:t.hp*scale,speed:t.speed*(0.92+Math.random()*0.16),
+    reward:Math.round(t.reward*(1+(wave-1)*0.06)),dmg:t.dmg,r:t.r,
+    slowT:0,slowF:1,hitT:0,wob:Math.random()*6.28,dead:false};
+  zombies.push(z);return z;
+}
+function addCoins(n,x,y){
+  coins+=n;score+=n;
+  if(x!==undefined)floaters.push({x:x,y:y,txt:'+'+n+' 🪙',t:0,color:'#ffd94d'});
+}
+function damageZombie(z,dmg,opts){
+  if(z.dead)return;
+  opts=opts||{};
+  z.hp-=dmg;z.hitT=0.12;
+  if(opts.slow){z.slowF=Math.min(z.slowF,1-opts.slow);z.slowT=Math.max(z.slowT,opts.slowDur||1.5);}
+  burst(z.x,z.y,opts.color||'#7ab648',4,90);
+  if(z.hp<=0)killZombie(z);
+}
+function killZombie(z){
+  if(z.dead)return;z.dead=true;kills++;
+  addCoins(z.reward,z.x,z.y-24);
+  burst(z.x,z.y,'#5d8a3c',16,170);burst(z.x,z.y,'#3c5a26',10,120);
+  beep(160,0.1,'sawtooth',0.04);
+  if(z.type==='boom'||z.type==='boss')explode(z.x,z.y,z.type==='boss'?130:85,z.type==='boss'?60:34,true);
+}
+function explode(x,y,radius,dmg,fromZombie){
+  particles.push({ring:true,x:x,y:y,r:8,maxR:radius,t:0,color:'#ff9a3c'});
+  burst(x,y,'#ff7a2e',22,260);burst(x,y,'#ffd94d',12,190);
+  beep(70,0.3,'sawtooth',0.09);shake=Math.max(shake,5);
+  zombies.slice().forEach(function(z){
+    if(!z.dead&&Math.hypot(z.x-x,z.y-y)<radius+z.r)damageZombie(z,dmg,{color:'#ff9a3c'});
+  });
+  if(fromZombie&&hero&&hero.dead<=0&&Math.hypot(hero.x-x,hero.y-y)<radius+hero.r)damageHero(22);
+}
+function damageHero(dmg){
+  if(!hero||hero.dead>0)return;
+  hero.hp-=dmg;burst(hero.x,hero.y,'#d63a2a',6,120);
+  if(hero.hp<=0){hero.hp=0;hero.dead=5;floaters.push({x:hero.x,y:hero.y-34,txt:'Held gefallen! Respawn…',t:0,color:'#ff8a76'});beep(110,0.4,'sawtooth',0.08);}
+}
+function burst(x,y,color,n,spd){
+  for(var i=0;i<n;i++){var a=Math.random()*6.28,s=spd*(0.3+Math.random()*0.8);
+    particles.push({x:x,y:y,vx:Math.cos(a)*s,vy:Math.sin(a)*s,t:0,life:0.35+Math.random()*0.4,color:color,r:2+Math.random()*3});}
+}
+function towerStats(t){
+  var b=TOWERS[t.type];
+  return{range:b.range*(1+0.09*(t.lvl-1)),dmg:b.dmg*Math.pow(1.75,t.lvl-1),rate:b.rate*(1+0.12*(t.lvl-1)),
+    splash:b.splash?b.splash*(1+0.15*(t.lvl-1)):0,slow:b.slow||0,slowDur:b.slowDur||0,chain:b.chain?b.chain+(t.lvl-1):0};
+}
+function buildTower(padIdx,type){
+  var b=TOWERS[type];
+  if(coins<b.cost||towers.some(function(t){return t.pad===padIdx;}))return null;
+  coins-=b.cost;
+  var t={pad:padIdx,type:type,lvl:1,x:PADS[padIdx][0],y:PADS[padIdx][1],cool:0,ang:-Math.PI/2,invested:b.cost,target:null};
+  towers.push(t);burst(t.x,t.y,'#ffd94d',12,130);beep(520,0.1,'square',0.05);
+  closeBuildMenu();updateHUD();return t;
+}
+function upgradeCost(t){return Math.round(TOWERS[t.type].cost*0.75*t.lvl);}
+function upgradeTower(t){
+  if(t.lvl>=3)return false;
+  var c=upgradeCost(t);if(coins<c)return false;
+  coins-=c;t.invested+=c;t.lvl++;burst(t.x,t.y,'#8fd14f',16,150);beep(700,0.12,'square',0.05);
+  closeBuildMenu();updateHUD();return true;
+}
+function sellTower(t){
+  coins+=Math.round(t.invested*0.7);
+  towers=towers.filter(function(x){return x!==t;});
+  closeBuildMenu();updateHUD();
+}
+function nearestZombie(x,y,range){
+  var best=null,bd=range;
+  zombies.forEach(function(z){if(z.dead)return;var d=Math.hypot(z.x-x,z.y-y);if(d<bd){bd=d;best=z;}});
+  return best;
+}
+function fireProjectile(x,y,target,speed,dmg,opts){
+  opts=opts||{};
+  var a=Math.atan2(target.y-y,target.x-x)+(opts.spread?(Math.random()-0.5)*2*opts.spread:0);
+  projectiles.push({x:x,y:y,vx:Math.cos(a)*speed,vy:Math.sin(a)*speed,target:opts.homing?target:null,
+    dmg:dmg,splash:opts.splash||0,slow:opts.slow||0,slowDur:opts.slowDur||0,kind:opts.kind||'bullet',life:1.6,color:opts.color||'#ffe27a'});
+}
+function towerShoot(t,st){
+  var b=TOWERS[t.type];
+  if(t.type==='tesla'){
+    var cur=t.target,hit={},from={x:t.x,y:t.y-18},dmg=st.dmg;
+    for(var i=0;i<st.chain&&cur;i++){
+      beams.push({x1:from.x,y1:from.y,x2:cur.x,y2:cur.y,t:0});
+      hit[cur]=true;damageZombie(cur,dmg,{color:'#c9a6ff'});
+      from={x:cur.x,y:cur.y};dmg*=0.65;
+      var nxt=null,bd=150;
+      zombies.forEach(function(z){if(z.dead||hit[z])return;var d=Math.hypot(z.x-from.x,z.y-from.y);if(d<bd){bd=d;nxt=z;}});
+      cur=nxt;
+    }
+    beep(900,0.07,'square',0.035);
+  }else{
+    fireProjectile(t.x,t.y-18,t.target,b.proj,st.dmg,{homing:true,splash:st.splash,slow:st.slow,slowDur:st.slowDur,
+      kind:t.type==='cannon'?'shell':(t.type==='frost'?'frost':'bullet'),
+      color:t.type==='frost'?'#bfeaff':(t.type==='cannon'?'#ffb03c':'#ffe27a')});
+    beep(t.type==='cannon'?130:620,0.06,'square',0.03);
+  }
+}
+function heroWeapon(){return WEAPONS[hero.weapon];}
+function heroShoot(){
+  if(!hero||hero.dead>0||hero.cool>0||hero.reloadT>0)return false;
+  var w=heroWeapon();
+  var target=nearestZombie(hero.x,hero.y,w.range);
+  if(!target)return false;
+  if(hero.ammo<=0){startReload();return false;}
+  hero.ang=Math.atan2(target.y-hero.y,target.x-hero.x);
+  var dmg=w.dmg*Math.pow(1.35,hero.lvl[hero.weapon]-1);
+  for(var i=0;i<w.pellets;i++)
+    fireProjectile(hero.x+Math.cos(hero.ang)*20,hero.y+Math.sin(hero.ang)*20,target,w.proj,dmg,
+      {spread:w.spread,splash:w.splash||0,kind:hero.weapon==='rocket'?'rocket':'bullet',color:hero.weapon==='rocket'?'#ff9a3c':'#fff2a8'});
+  hero.ammo--;hero.cool=1/w.rate;
+  burst(hero.x+Math.cos(hero.ang)*26,hero.y+Math.sin(hero.ang)*26,'#ffd94d',3,90);
+  beep(hero.weapon==='shotgun'||hero.weapon==='rocket'?110:540,0.07,'square',0.045);
+  if(hero.ammo<=0)startReload();
+  updateHUD();return true;
+}
+function startReload(){
+  if(hero.reloadT>0)return;
+  hero.reloadT=heroWeapon().reload;
+}
+function switchWeapon(){
+  var order=['pistol','shotgun','mgun','rocket'],i=order.indexOf(hero.weapon);
+  for(var k=1;k<=4;k++){var nxt=order[(i+k)%4];
+    if(hero.owned[nxt]){hero.weapon=nxt;hero.ammo=WEAPONS[nxt].mag;hero.reloadT=0;hero.cool=0.15;break;}}
+  beep(480,0.06,'square',0.04);updateHUD();
+}
+function useSpecial(){
+  if(!hero||hero.specialCd>0||state!=='wave')return false;
+  var best=null,bestN=-1;
+  zombies.forEach(function(z){if(z.dead)return;var n=0;
+    zombies.forEach(function(o){if(!o.dead&&Math.hypot(o.x-z.x,o.y-z.y)<150)n++;});
+    if(n>bestN){bestN=n;best=z;}});
+  if(!best)return false;
+  hero.specialCd=30;
+  floaters.push({x:best.x,y:best.y-60,txt:'💥 LUFTSCHLAG!',t:0,color:'#ffb03c'});
+  explode(best.x,best.y,155,190,false);
+  shake=Math.max(shake,9);updateHUD();return true;
+}
+
+function update(dt){
+  if(paused||state==='menu'||state==='over')return;
+  time+=dt;
+  if(shake>0)shake=Math.max(0,shake-dt*22);
+  /* Spawnen */
+  if(state==='wave'&&spawnQueue.length){
+    spawnTimer-=dt;
+    if(spawnTimer<=0){spawnZombie(spawnQueue.shift());spawnTimer=Math.max(0.35,1.15-wave*0.045);}
+  }
+  /* Zombies laufen den Weg */
+  zombies.forEach(function(z){
+    if(z.dead)return;
+    if(z.slowT>0){z.slowT-=dt;if(z.slowT<=0)z.slowF=1;}
+    if(z.hitT>0)z.hitT-=dt;
+    z.wob+=dt*7;
+    var sp=z.speed*z.slowF;
+    if(hero&&hero.dead<=0&&Math.hypot(hero.x-z.x,hero.y-z.y)<z.r+hero.r+4){
+      sp*=0.25;damageHero((z.type==='boss'?26:9)*dt);
+    }
+    z.d+=sp*dt;
+    var p=pathPos(z.d);z.x=p.x;z.y=p.y;z.ang=p.ang;
+    if(z.d>=pathLen-6){
+      z.dead=true;baseHp-=z.dmg;shake=Math.max(shake,8);
+      burst(BASE.x-30,BASE.y,'#d63a2a',20,220);
+      floaters.push({x:BASE.x-60,y:BASE.y-70,txt:'🏠 -'+z.dmg,t:0,color:'#ff8a76'});
+      beep(90,0.3,'sawtooth',0.09);
+      if(navigator.vibrate)navigator.vibrate(120);
+      updateHUD();
+      if(baseHp<=0){baseHp=0;gameOver();}
+    }
+  });
+  zombies=zombies.filter(function(z){return !z.dead;});
+  /* Türme */
+  towers.forEach(function(t){
+    var st=towerStats(t);
+    t.cool-=dt;
+    if(!t.target||t.target.dead||Math.hypot(t.target.x-t.x,t.target.y-t.y)>st.range)
+      t.target=nearestZombie(t.x,t.y,st.range);
+    if(t.target){
+      t.ang=Math.atan2(t.target.y-(t.y-18),t.target.x-t.x);
+      if(t.cool<=0&&state==='wave'){towerShoot(t,st);t.cool=1/st.rate;}
+    }
+  });
+  /* Held */
+  if(hero){
+    if(hero.cool>0)hero.cool-=dt;
+    if(hero.specialCd>0)hero.specialCd-=dt;
+    if(hero.reloadT>0){hero.reloadT-=dt;if(hero.reloadT<=0){hero.ammo=heroWeapon().mag;updateHUD();}}
+    if(hero.dead>0){
+      hero.dead-=dt;
+      if(hero.dead<=0){hero.hp=hero.maxHp;hero.x=1080;hero.y=400;burst(hero.x,hero.y,'#8fd14f',18,160);updateHUD();}
+    }else{
+      var mx=joyVec.x,my=joyVec.y;
+      if(keys.left)mx-=1;if(keys.right)mx+=1;if(keys.up)my-=1;if(keys.down)my+=1;
+      var ml=Math.hypot(mx,my);
+      if(ml>0.12){
+        mx/=Math.max(1,ml);my/=Math.max(1,ml);
+        hero.x=Math.max(24,Math.min(W-24,hero.x+mx*195*dt));
+        hero.y=Math.max(70,Math.min(H-24,hero.y+my*195*dt));
+        hero.walk+=dt*11;
+        if(!firing)hero.ang=Math.atan2(my,mx);
+      }
+      hero.hp=Math.min(hero.maxHp,hero.hp+2.2*dt);
+      if(firing)heroShoot();
+    }
+  }
+  /* Projektile */
+  projectiles.forEach(function(pr){
+    pr.life-=dt;
+    if(pr.target&&!pr.target.dead){
+      var a=Math.atan2(pr.target.y-pr.y,pr.target.x-pr.x),sp=Math.hypot(pr.vx,pr.vy);
+      var cur=Math.atan2(pr.vy,pr.vx),diff=((a-cur+Math.PI*3)%(Math.PI*2))-Math.PI;
+      cur+=Math.max(-7*dt,Math.min(7*dt,diff));
+      pr.vx=Math.cos(cur)*sp;pr.vy=Math.sin(cur)*sp;
+    }
+    pr.x+=pr.vx*dt;pr.y+=pr.vy*dt;
+    if(pr.kind==='rocket'&&Math.random()<0.7)particles.push({x:pr.x,y:pr.y,vx:0,vy:-14,t:0,life:0.4,color:'#cccccc',r:4});
+    for(var i=0;i<zombies.length;i++){var z=zombies[i];
+      if(z.dead)continue;
+      if(Math.hypot(z.x-pr.x,z.y-pr.y)<z.r+5){
+        if(pr.splash)explode(pr.x,pr.y,pr.splash,pr.dmg,false);
+        else damageZombie(z,pr.dmg,{slow:pr.slow,slowDur:pr.slowDur,color:pr.kind==='frost'?'#bfeaff':'#7ab648'});
+        pr.life=0;break;
+      }
+    }
+    if(pr.life>0&&pr.splash&&(pr.x<0||pr.x>W||pr.y<0||pr.y>H)){explode(pr.x,pr.y,pr.splash,pr.dmg,false);pr.life=0;}
+  });
+  projectiles=projectiles.filter(function(pr){return pr.life>0;});
+  zombies=zombies.filter(function(z){return !z.dead;});
+  /* Effekte */
+  particles.forEach(function(pt){pt.t+=dt;
+    if(pt.ring)pt.r+=(pt.maxR-pt.r)*dt*9;
+    else{pt.x+=pt.vx*dt;pt.y+=pt.vy*dt;pt.vx*=0.92;pt.vy*=0.92;}
+  });
+  particles=particles.filter(function(pt){return pt.ring?pt.t<0.4:pt.t<pt.life;});
+  floaters.forEach(function(f){f.t+=dt;f.y-=34*dt;});
+  floaters=floaters.filter(function(f){return f.t<1.2;});
+  beams.forEach(function(b){b.t+=dt;});
+  beams=beams.filter(function(b){return b.t<0.16;});
+  /* Welle geschafft? */
+  if(state==='wave'&&!spawnQueue.length&&zombies.length===0){
+    state='build';waveActive=false;
+    var bonus=30+wave*6;addCoins(bonus,W/2,180);
+    floaters.push({x:W/2,y:140,txt:'🎉 Welle '+wave+' geschafft! Bonus +'+bonus,t:0,color:'#8fd14f'});
+    beep(660,0.15,'square',0.06);setTimeout(function(){beep(880,0.18,'square',0.06);},140);
+    showWaveBtn();updateHUD();
+  }
+  if(state==='wave')updateHUDLight();
+}
+function gameOver(){
+  state='over';waveActive=false;
+  if(wave>save.highWave)save.highWave=wave;
+  if(score>save.highScore)save.highScore=score;
+  persist();
+  document.getElementById('overTxt').innerHTML=
+    'Du hast <b>'+wave+' Wellen</b> überlebt, <b>'+kills+' Zombies</b> erledigt und <b>'+score+' Punkte</b> geholt.<br>Rekord: Welle '+save.highWave+' · '+save.highScore+' Punkte';
+  document.getElementById('overOv').classList.add('on');
+  document.getElementById('waveBtn').style.display='none';
+  closeBuildMenu();beep(80,0.7,'sawtooth',0.1);
+  if(navigator.vibrate)navigator.vibrate([150,80,250]);
+}
+
+/* ===== Zeichnen ===== */
+var DECOR=[];
+(function(){var seed=42;function rnd(){seed=(seed*1103515245+12345)%2147483648;return seed/2147483648;}
+  for(var i=0;i<46;i++)DECOR.push({x:rnd()*W,y:70+rnd()*(H-90),s:0.7+rnd()*0.9,k:rnd()});
+})();
+function rr(x,y,w,h,r){ctx.beginPath();ctx.moveTo(x+r,y);ctx.arcTo(x+w,y,x+w,y+h,r);ctx.arcTo(x+w,y+h,x,y+h,r);ctx.arcTo(x,y+h,x,y,r);ctx.arcTo(x,y,x+w,y,r);ctx.closePath();}
+function circle(x,y,r,fill){ctx.beginPath();ctx.arc(x,y,r,0,6.29);ctx.fillStyle=fill;ctx.fill();}
+function draw(){
+  ctx.save();
+  if(shake>0)ctx.translate((Math.random()-0.5)*shake,(Math.random()-0.5)*shake);
+  /* Wiese */
+  var g=ctx.createLinearGradient(0,0,0,H);g.addColorStop(0,'#4a6e35');g.addColorStop(1,'#38542a');
+  ctx.fillStyle=g;ctx.fillRect(-14,-14,W+28,H+28);
+  DECOR.forEach(function(d){
+    if(d.k<0.55){circle(d.x,d.y,13*d.s,'#2f5226');circle(d.x-6*d.s,d.y-7*d.s,9*d.s,'#3c6a30');}
+    else if(d.k<0.8){ctx.fillStyle='#6b7a63';ctx.beginPath();ctx.ellipse(d.x,d.y,10*d.s,6*d.s,0.4,0,6.29);ctx.fill();}
+    else{ctx.strokeStyle='rgba(255,255,255,.35)';ctx.lineWidth=2;ctx.beginPath();
+      ctx.moveTo(d.x,d.y);ctx.lineTo(d.x-3,d.y-8*d.s);ctx.moveTo(d.x+4,d.y);ctx.lineTo(d.x+6,d.y-9*d.s);ctx.stroke();}
+  });
+  /* Weg */
+  ctx.lineCap='round';ctx.lineJoin='round';
+  ctx.strokeStyle='#8a6f45';ctx.lineWidth=64;ctx.beginPath();
+  PATH.forEach(function(p,i){if(i===0)ctx.moveTo(p[0],p[1]);else ctx.lineTo(p[0],p[1]);});ctx.stroke();
+  ctx.strokeStyle='#a08256';ctx.lineWidth=50;ctx.beginPath();
+  PATH.forEach(function(p,i){if(i===0)ctx.moveTo(p[0],p[1]);else ctx.lineTo(p[0],p[1]);});ctx.stroke();
+  ctx.strokeStyle='rgba(90,66,38,.5)';ctx.lineWidth=3;ctx.setLineDash([4,26]);ctx.beginPath();
+  PATH.forEach(function(p,i){if(i===0)ctx.moveTo(p[0],p[1]);else ctx.lineTo(p[0],p[1]);});ctx.stroke();ctx.setLineDash([]);
+  /* Spawn-Portal */
+  circle(18,150,30,'rgba(60,30,80,.85)');circle(18,150,20,'rgba(140,80,190,.8)');
+  ctx.font='24px sans-serif';ctx.textAlign='center';ctx.fillText('🧟',18,159);
+  /* Bauplätze */
+  PADS.forEach(function(p,i){
+    var occupied=towers.some(function(t){return t.pad===i;});
+    circle(p[0],p[1]+4,27,'rgba(0,0,0,.3)');
+    circle(p[0],p[1],26,occupied?'#7d7d74':'#9a9a8f');
+    circle(p[0],p[1],20,occupied?'#8f8f84':'#b5b5a8');
+    if(!occupied){ctx.fillStyle='#4e5a42';ctx.font='bold 26px sans-serif';ctx.textAlign='center';ctx.fillText('+',p[0],p[1]+9);}
+    if(i===selPad){ctx.strokeStyle='#ffd94d';ctx.lineWidth=4;ctx.beginPath();ctx.arc(p[0],p[1],32,0,6.29);ctx.stroke();}
+  });
+  /* Reichweite ausgewählter Turm/Platz */
+  if(selTower){var st=towerStats(selTower);
+    ctx.fillStyle='rgba(255,217,77,.13)';ctx.beginPath();ctx.arc(selTower.x,selTower.y,st.range,0,6.29);ctx.fill();
+    ctx.strokeStyle='rgba(255,217,77,.7)';ctx.lineWidth=2;ctx.stroke();}
+  /* Basis: Werkstatt */
+  drawBase();
+  /* Türme */
+  towers.forEach(drawTower);
+  /* Zombies */
+  zombies.forEach(drawZombie);
+  /* Held */
+  if(hero&&hero.dead<=0)drawHero();
+  /* Projektile */
+  projectiles.forEach(function(pr){
+    circle(pr.x,pr.y,pr.kind==='shell'||pr.kind==='rocket'?6:3.5,pr.color);
+    if(pr.kind==='rocket'){ctx.save();ctx.translate(pr.x,pr.y);ctx.rotate(Math.atan2(pr.vy,pr.vx));
+      ctx.fillStyle='#d63a2a';ctx.fillRect(-9,-3,8,6);ctx.restore();}
+  });
+  /* Blitze */
+  beams.forEach(function(b){
+    ctx.strokeStyle='rgba(201,166,255,'+(1-b.t/0.16)+')';ctx.lineWidth=3;ctx.beginPath();
+    ctx.moveTo(b.x1,b.y1);
+    var mx=(b.x1+b.x2)/2+(Math.random()-0.5)*36,my=(b.y1+b.y2)/2+(Math.random()-0.5)*36;
+    ctx.lineTo(mx,my);ctx.lineTo(b.x2,b.y2);ctx.stroke();
+  });
+  /* Partikel */
+  particles.forEach(function(pt){
+    if(pt.ring){ctx.strokeStyle='rgba(255,154,60,'+(1-pt.t/0.4)+')';ctx.lineWidth=7;
+      ctx.beginPath();ctx.arc(pt.x,pt.y,pt.r,0,6.29);ctx.stroke();}
+    else circle(pt.x,pt.y,pt.r,pt.color);
+  });
+  /* Schwebetexte */
+  ctx.textAlign='center';ctx.font='bold 19px sans-serif';
+  floaters.forEach(function(f){
+    ctx.globalAlpha=Math.max(0,1-f.t/1.2);
+    ctx.fillStyle='#000';ctx.fillText(f.txt,f.x+1,f.y+1);
+    ctx.fillStyle=f.color;ctx.fillText(f.txt,f.x,f.y);
+    ctx.globalAlpha=1;
+  });
+  ctx.restore();
+}
+function drawBase(){
+  var x=BASE.x,y=BASE.y;
+  ctx.fillStyle='rgba(0,0,0,.3)';ctx.beginPath();ctx.ellipse(x,y+52,64,15,0,0,6.29);ctx.fill();
+  ctx.fillStyle='#c9a876';rr(x-52,y-38,104,88,6);ctx.fill();
+  ctx.strokeStyle='#8a6a3e';ctx.lineWidth=3;rr(x-52,y-38,104,88,6);ctx.stroke();
+  ctx.fillStyle='#8a4a2e';ctx.beginPath();ctx.moveTo(x-62,y-36);ctx.lineTo(x,y-82);ctx.lineTo(x+62,y-36);ctx.closePath();ctx.fill();
+  ctx.fillStyle='#6e3a22';ctx.fillRect(x-16,y+2,32,48);
+  ctx.fillStyle='#ffe9a8';ctx.fillRect(x-42,y-22,22,22);ctx.fillRect(x+20,y-22,22,22);
+  ctx.strokeStyle='#8a6a3e';ctx.lineWidth=2;ctx.strokeRect(x-42,y-22,22,22);ctx.strokeRect(x+20,y-22,22,22);
+  ctx.font='22px sans-serif';ctx.textAlign='center';ctx.fillText('🪚',x,y-44);
+  /* Basis-Leben */
+  ctx.fillStyle='rgba(0,0,0,.55)';rr(x-52,y+58,104,15,7);ctx.fill();
+  ctx.fillStyle=baseHp>baseMax*0.35?'#6fc24a':'#d63a2a';
+  if(baseHp>0){rr(x-50,y+60,100*Math.max(0,baseHp/baseMax),11,5);ctx.fill();}
+  ctx.fillStyle='#fff';ctx.font='bold 12px sans-serif';ctx.fillText('🏠 '+baseHp+'/'+baseMax,x,y+71);
+}
+function drawTower(t){
+  var b=TOWERS[t.type];
+  circle(t.x,t.y+5,24,'rgba(0,0,0,.3)');
+  circle(t.x,t.y,22,b.color);
+  circle(t.x,t.y,16,'rgba(255,255,255,.22)');
+  ctx.save();ctx.translate(t.x,t.y-8);ctx.rotate(t.ang);
+  ctx.fillStyle='#2c2c2c';
+  if(t.type==='mg'){ctx.fillRect(6,-5,26,4);ctx.fillRect(6,1,26,4);}
+  else if(t.type==='cannon'){ctx.fillRect(4,-7,30,14);}
+  else if(t.type==='sniper'){ctx.fillRect(6,-2.5,40,5);}
+  else if(t.type==='frost'){ctx.fillStyle='#dff4ff';ctx.beginPath();ctx.moveTo(26,0);ctx.lineTo(8,-8);ctx.lineTo(8,8);ctx.closePath();ctx.fill();}
+  else if(t.type==='tesla'){circle(16,0,8,'#c9a6ff');circle(16,0,4,'#fff');}
+  ctx.restore();
+  circle(t.x,t.y-8,11,b.color);circle(t.x,t.y-8,6,'rgba(255,255,255,.35)');
+  ctx.font='15px sans-serif';ctx.textAlign='center';ctx.fillText(b.icon,t.x,t.y+22);
+  for(var i=0;i<t.lvl;i++)circle(t.x-10+i*10,t.y+30,3.4,'#ffd94d');
+}
+function drawZombie(z){
+  var t=ZTYPES[z.type],bob=Math.sin(z.wob)*2.2;
+  ctx.fillStyle='rgba(0,0,0,.3)';ctx.beginPath();ctx.ellipse(z.x,z.y+z.r*0.85,z.r*0.95,z.r*0.36,0,0,6.29);ctx.fill();
+  ctx.save();ctx.translate(z.x,z.y+bob*0.4);ctx.rotate(z.ang);
+  /* Arme nach vorne */
+  ctx.strokeStyle=t.skin;ctx.lineWidth=z.r*0.42;ctx.lineCap='round';
+  var reach=z.r*1.25+Math.sin(z.wob)*3;
+  ctx.beginPath();ctx.moveTo(z.r*0.4,-z.r*0.55);ctx.lineTo(reach,-z.r*0.75);
+  ctx.moveTo(z.r*0.4,z.r*0.55);ctx.lineTo(reach,z.r*0.75);ctx.stroke();
+  /* Körper */
+  circle(0,0,z.r,z.hitT>0?'#e8f2d8':t.color);
+  circle(-z.r*0.15,0,z.r*0.72,'rgba(0,0,0,.16)');
+  /* Kopf */
+  circle(z.r*0.32,0,z.r*0.58,z.hitT>0?'#fff':t.skin);
+  circle(z.r*0.52,-z.r*0.22,z.r*0.11,'#222');circle(z.r*0.52,z.r*0.22,z.r*0.11,'#222');
+  if(z.type==='tank'){ctx.strokeStyle='#39434d';ctx.lineWidth=5;
+    ctx.beginPath();ctx.arc(z.r*0.32,0,z.r*0.62,-1.2,1.2);ctx.stroke();
+    ctx.fillStyle='#39434d';rr(-z.r*0.7,-z.r*0.8,z.r*0.9,z.r*1.6,5);ctx.fill();}
+  if(z.type==='boom'){circle(-z.r*0.35,0,z.r*0.5,'#ff5a2e');ctx.font='bold '+(z.r)+'px sans-serif';
+    ctx.fillStyle='#fff';ctx.textAlign='center';ctx.fillText('!',-z.r*0.35,z.r*0.36);}
+  if(z.type==='boss'){ctx.font=(z.r*0.9)+'px sans-serif';ctx.textAlign='center';ctx.fillText('👑',0,-z.r*0.95);}
+  if(z.slowT>0){ctx.strokeStyle='rgba(160,225,255,.9)';ctx.lineWidth=3;
+    ctx.beginPath();ctx.arc(0,0,z.r+4,0,6.29);ctx.stroke();}
+  ctx.restore();
+  /* Lebensbalken */
+  var w=Math.max(38,z.r*2.1);
+  ctx.fillStyle='rgba(0,0,0,.6)';rr(z.x-w/2,z.y-z.r-17,w,8,4);ctx.fill();
+  ctx.fillStyle=z.hp>z.maxHp*0.35?'#6fc24a':'#d63a2a';
+  if(z.hp>0){rr(z.x-w/2+1,z.y-z.r-16,(w-2)*Math.max(0,z.hp/z.maxHp),6,3);ctx.fill();}
+}
+function drawHero(){
+  var bob=Math.abs(Math.sin(hero.walk))*2.5;
+  ctx.fillStyle='rgba(0,0,0,.3)';ctx.beginPath();ctx.ellipse(hero.x,hero.y+17,17,6,0,0,6.29);ctx.fill();
+  /* Reichweiten-Ring beim Schießen */
+  if(firing){ctx.strokeStyle='rgba(255,255,255,.25)';ctx.lineWidth=2;
+    ctx.beginPath();ctx.arc(hero.x,hero.y,heroWeapon().range,0,6.29);ctx.stroke();}
+  ctx.save();ctx.translate(hero.x,hero.y-bob*0.4);ctx.rotate(hero.ang);
+  ctx.strokeStyle='#e8b98a';ctx.lineWidth=7;ctx.lineCap='round';
+  ctx.beginPath();ctx.moveTo(4,-8);ctx.lineTo(17,-3);ctx.moveTo(4,8);ctx.lineTo(15,4);ctx.stroke();
+  circle(0,0,16,'#33549e');circle(-3,0,11,'rgba(255,255,255,.18)');
+  ctx.fillStyle='#222';ctx.fillRect(12,-3,24,6);
+  if(hero.weapon==='rocket'){ctx.fillStyle='#4e6e3a';ctx.fillRect(8,-6,30,12);}
+  if(hero.weapon==='shotgun'){ctx.fillStyle='#6e4a22';ctx.fillRect(10,-4,24,8);}
+  circle(5,0,9,'#e8b98a');
+  ctx.fillStyle='#2e4a24';ctx.beginPath();ctx.arc(5,0,9.5,Math.PI*0.55,Math.PI*1.45);ctx.fill();
+  ctx.fillRect(9,-10,10,4);
+  ctx.restore();
+  ctx.font='17px sans-serif';ctx.textAlign='center';ctx.fillText('⭐',hero.x,hero.y-26);
+}
+
+/* ===== UI ===== */
+function el(id){return document.getElementById(id);}
+function updateHUD(){
+  el('coinPill').textContent='🪙 '+coins;
+  el('basePill').textContent='🏠 '+baseHp+'/'+baseMax;
+  el('waveTxt').textContent=state==='wave'?('🧟 Welle '+wave):(wave===0?'Baue Türme!':'Welle '+wave+' geschafft');
+  el('subTxt').textContent=state==='wave'
+    ?('Zombies übrig: '+(zombies.length+spawnQueue.length)+' · Punkte: '+score)
+    :(state==='build'?('Nächste: '+wavePreview(wave+1)):'');
+  el('speedBtn').textContent='×'+speedMul;
+  el('soundBtn').textContent=save.sound?'🔊':'🔇';
+  if(hero){
+    el('weaponTxt').textContent=heroWeapon().name+(hero.lvl[hero.weapon]>1?' Lv'+hero.lvl[hero.weapon]:'');
+    el('ammo').textContent=hero.dead>0?('Respawn in '+Math.ceil(hero.dead)+' s')
+      :(hero.reloadT>0?'Nachladen…':('Munition '+hero.ammo+'/'+heroWeapon().mag));
+    el('specialTxt').textContent=hero.specialCd>0?('Luftschlag '+Math.ceil(hero.specialCd)+' s'):'Luftschlag bereit';
+    el('specialBtn').disabled=hero.specialCd>0||state!=='wave';
+    el('heroFill').style.width=Math.max(0,hero.hp/hero.maxHp*100)+'%';
+  }
+  showWaveBtn();
+}
+var hudTick=0;
+function updateHUDLight(){if(++hudTick%12===0)updateHUD();}
+function closeBuildMenu(){selPad=-1;selTower=null;el('buildMenu').classList.remove('on');el('buildMenu').innerHTML='';}
+function openBuildMenu(padIdx){
+  selPad=padIdx;selTower=towers.filter(function(t){return t.pad===padIdx;})[0]||null;
+  var menu=el('buildMenu');menu.innerHTML='';menu.classList.add('on');
+  if(selTower){
+    var t=selTower,b=TOWERS[t.type];
+    menu.innerHTML='<div style="width:100%;text-align:center;font-weight:800">'+b.icon+' '+b.name+' Stufe '+t.lvl+'/3</div>';
+    if(t.lvl<3){
+      var up=document.createElement('button');up.className='buildBtn';
+      up.innerHTML='<b>⬆️</b>Upgrade<br><span class="cost">🪙 '+upgradeCost(t)+'</span>';
+      up.disabled=coins<upgradeCost(t);
+      up.onclick=function(){upgradeTower(t);};menu.appendChild(up);
+    }
+    var sell=document.createElement('button');sell.className='buildBtn';
+    sell.innerHTML='<b>💰</b>Verkaufen<br><span class="cost">+🪙 '+Math.round(t.invested*0.7)+'</span>';
+    sell.onclick=function(){sellTower(t);};menu.appendChild(sell);
+  }else{
+    Object.keys(TOWERS).forEach(function(key){
+      var b=TOWERS[key],btn=document.createElement('button');btn.className='buildBtn';
+      btn.innerHTML='<b>'+b.icon+'</b>'+b.name+'<br><span class="cost">🪙 '+b.cost+'</span><br><small>'+b.desc+'</small>';
+      btn.disabled=coins<b.cost;
+      btn.onclick=function(){buildTower(padIdx,key);};
+      menu.appendChild(btn);
+    });
+  }
+  var close=document.createElement('button');close.className='buildBtn';
+  close.innerHTML='<b>✖</b>Schließen';close.onclick=closeBuildMenu;menu.appendChild(close);
+}
+function openShop(){
+  if(state==='menu'||state==='over')return;
+  paused=true;renderShop();el('shopOv').classList.add('on');
+}
+function renderShop(){
+  el('shopCoins').innerHTML='Du hast <b>🪙 '+coins+'</b>';
+  var list=el('shopList');list.innerHTML='';
+  Object.keys(WEAPONS).forEach(function(key){
+    var w=WEAPONS[key],owned=hero.owned[key],lvl=hero.lvl[key];
+    var row=document.createElement('div');row.className='shopRow';
+    var cost=!owned?w.cost:(lvl<3?Math.round(w.cost*0.8*lvl)+80:0);
+    row.innerHTML='<div style="font-size:28px">'+w.icon+'</div><div class="grow"><b>'+w.name+(owned?' · Stufe '+lvl+'/3':'')+'</b>'+
+      '<small>Schaden '+Math.round(w.dmg*Math.pow(1.35,lvl-1))+(w.pellets>1?'×'+w.pellets:'')+' · Magazin '+w.mag+(w.splash?' · Flächenschaden':'')+'</small></div>';
+    var btn=document.createElement('button');btn.className='buyBtn';
+    btn.textContent=!owned?('Kaufen 🪙 '+cost):(lvl<3?('Upgrade 🪙 '+cost):'MAX');
+    btn.disabled=coins<cost||(owned&&lvl>=3);
+    btn.onclick=function(){
+      if(coins<cost)return;coins-=cost;
+      if(!owned){hero.owned[key]=true;hero.weapon=key;hero.ammo=w.mag;}
+      else hero.lvl[key]++;
+      beep(700,0.12,'square',0.06);renderShop();updateHUD();
+    };
+    row.appendChild(btn);list.appendChild(row);
+  });
+  var extra=[
+    {icon:'🏠',name:'Basis reparieren (+5 Leben)',desc:'Aktuell '+baseHp+'/'+baseMax,cost:60,
+     can:baseHp<baseMax,fn:function(){baseHp=Math.min(baseMax,baseHp+5);}},
+    {icon:'🧱',name:'Basis verstärken (+5 Max-Leben)',desc:'Maximal '+baseMax+' → '+(baseMax+5),cost:120,
+     can:true,fn:function(){baseMax+=5;baseHp+=5;}},
+    {icon:'❤️',name:'Held stärken (+25 Max-Leben)',desc:'Maximal '+hero.maxHp+' → '+(hero.maxHp+25),cost:100,
+     can:true,fn:function(){hero.maxHp+=25;hero.hp+=25;}}
+  ];
+  extra.forEach(function(it){
+    var row=document.createElement('div');row.className='shopRow';
+    row.innerHTML='<div style="font-size:28px">'+it.icon+'</div><div class="grow"><b>'+it.name+'</b><small>'+it.desc+'</small></div>';
+    var btn=document.createElement('button');btn.className='buyBtn';btn.textContent='🪙 '+it.cost;
+    btn.disabled=coins<it.cost||!it.can;
+    btn.onclick=function(){if(coins<it.cost)return;coins-=it.cost;it.fn();beep(700,0.12,'square',0.06);renderShop();updateHUD();};
+    row.appendChild(btn);list.appendChild(row);
+  });
+}
+/* ===== Ton ===== */
+var AC=null;
+function beep(freq,dur,type,vol){
+  if(!save.sound)return;
+  try{
+    if(!AC)AC=new (window.AudioContext||window.webkitAudioContext)();
+    if(AC.state==='suspended')AC.resume();
+    var o=AC.createOscillator(),gn=AC.createGain();
+    o.type=type||'square';o.frequency.value=freq;
+    gn.gain.setValueAtTime(vol||0.05,AC.currentTime);
+    gn.gain.exponentialRampToValueAtTime(0.0001,AC.currentTime+dur);
+    o.connect(gn);gn.connect(AC.destination);o.start();o.stop(AC.currentTime+dur);
+  }catch(e){}
+}
+/* ===== Eingabe ===== */
+function canvasPos(ev){
+  var r=canvas.getBoundingClientRect();
+  return{x:(ev.clientX-r.left)/view.scale,y:(ev.clientY-r.top)/view.scale};
+}
+canvas.addEventListener('pointerdown',function(ev){
+  if(state!=='build'&&state!=='wave')return;
+  var p=canvasPos(ev);
+  for(var i=0;i<PADS.length;i++){
+    if(Math.hypot(p.x-PADS[i][0],p.y-PADS[i][1])<42){openBuildMenu(i);return;}
+  }
+  closeBuildMenu();
+});
+var joyId=null;
+function joyMove(ev){
+  var r=el('joy').getBoundingClientRect();
+  var dx=ev.clientX-(r.left+r.width/2),dy=ev.clientY-(r.top+r.height/2);
+  var d=Math.hypot(dx,dy),max=r.width/2-8;
+  if(d>max){dx*=max/d;dy*=max/d;}
+  joyVec.x=dx/max;joyVec.y=dy/max;
+  el('joyKnob').style.transform='translate(calc(-50% + '+dx+'px),calc(-50% + '+dy+'px))';
+}
+el('joy').addEventListener('pointerdown',function(ev){joyId=ev.pointerId;el('joy').setPointerCapture(joyId);joyMove(ev);ev.preventDefault();});
+el('joy').addEventListener('pointermove',function(ev){if(ev.pointerId===joyId)joyMove(ev);});
+function joyEnd(ev){if(ev.pointerId===joyId){joyId=null;joyVec.x=0;joyVec.y=0;el('joyKnob').style.transform='translate(-50%,-50%)';}}
+el('joy').addEventListener('pointerup',joyEnd);
+el('joy').addEventListener('pointercancel',joyEnd);
+el('fireBtn').addEventListener('pointerdown',function(ev){firing=true;ev.preventDefault();});
+['pointerup','pointercancel','pointerleave'].forEach(function(t){el('fireBtn').addEventListener(t,function(){firing=false;});});
+el('weaponBtn').onclick=function(){if(hero)switchWeapon();};
+el('specialBtn').onclick=function(){useSpecial();};
+el('waveBtn').onclick=startWave;
+el('speedBtn').onclick=function(){speedMul=speedMul===1?2:1;updateHUD();};
+el('shopBtn').onclick=openShop;
+el('shopClose').onclick=function(){el('shopOv').classList.remove('on');paused=false;updateHUD();};
+el('soundBtn').onclick=function(){save.sound=!save.sound;persist();updateHUD();if(save.sound)beep(660,0.1,'square',0.05);};
+el('pauseBtn').onclick=function(){if(state==='wave'||state==='build'){paused=true;el('pauseOv').classList.add('on');}};
+el('resumeBtn').onclick=function(){paused=false;el('pauseOv').classList.remove('on');};
+el('restartBtn').onclick=function(){paused=false;startGame();};
+el('playBtn').onclick=startGame;
+el('againBtn').onclick=startGame;
+el('helpBtn').onclick=function(){el('menuOv').classList.remove('on');el('helpOv').classList.add('on');};
+el('helpClose').onclick=function(){el('helpOv').classList.remove('on');if(state==='menu')el('menuOv').classList.add('on');};
+document.addEventListener('keydown',function(ev){
+  var k=ev.key.toLowerCase();
+  if(k==='a'||k==='arrowleft')keys.left=true;
+  if(k==='d'||k==='arrowright')keys.right=true;
+  if(k==='w'||k==='arrowup')keys.up=true;
+  if(k==='s'||k==='arrowdown')keys.down=true;
+  if(k===' '){firing=true;ev.preventDefault();}
+  if(k==='q'&&hero)switchWeapon();
+  if(k==='e')useSpecial();
+  if(k==='enter'&&state==='build')startWave();
+});
+document.addEventListener('keyup',function(ev){
+  var k=ev.key.toLowerCase();
+  if(k==='a'||k==='arrowleft')keys.left=false;
+  if(k==='d'||k==='arrowright')keys.right=false;
+  if(k==='w'||k==='arrowup')keys.up=false;
+  if(k==='s'||k==='arrowdown')keys.down=false;
+  if(k===' ')firing=false;
+});
+document.addEventListener('visibilitychange',function(){
+  if(document.hidden&&(state==='wave')&&!paused){paused=true;el('pauseOv').classList.add('on');}
+});
+/* ===== Start ===== */
+hero=newHero();
+el('highTxt').innerHTML=save.highWave>0?('🏆 Rekord: Welle <b>'+save.highWave+'</b> · <b>'+save.highScore+' Punkte</b>'):'Noch kein Rekord – schaffst du Welle 5 mit dem ersten Boss?';
+updateHUD();
+el('waveBtn').style.display='none';
+var lastT=performance.now();
+function loop(now){
+  var dt=Math.min(0.05,(now-lastT)/1000);lastT=now;
+  if(!paused)update(dt*speedMul);
+  draw();
+  requestAnimationFrame(loop);
+}
+requestAnimationFrame(loop);
+if('serviceWorker' in navigator&&/^https?:$/.test(location.protocol)){
+  navigator.serviceWorker.register('sw.js').catch(function(){});
+}
+</script>
+</body>
+</html>
